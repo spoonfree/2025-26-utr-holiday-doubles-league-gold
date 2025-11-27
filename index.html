@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025-26 UTR Doubles League (Gold)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: #f7f6f3;
+            color: #37352f;
+            line-height: 1.5;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 48px 32px;
+            border-radius: 8px;
+            margin-bottom: 48px;
+            box-shadow: rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 3px 6px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: white;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+        }
+
+        .summary-table {
+            width: 100%;
+            margin: 32px 0;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 2px 4px;
+        }
+
+        .summary-table th {
+            padding: 12px 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+            color: white;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .summary-table th:last-child {
+            border-right: none;
+        }
+
+        .summary-table td {
+            padding: 10px 8px;
+            font-size: 13px;
+            text-align: center;
+            border-right: 1px solid rgba(55, 53, 47, 0.09);
+            border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+        }
+
+        .summary-table td:last-child {
+            border-right: none;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .group-color-a { background: #e74c3c; }
+        .group-color-b { background: #3498db; }
+        .group-color-c { background: #27ae60; }
+        .group-color-d { background: #f39c12; }
+        .group-color-e { background: #9b59b6; }
+        .group-color-f { background: #16a085; }
+        .group-color-g { background: #c0392b; }
+        .group-color-h { background: #2980b9; }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            padding: 16px 20px;
+            margin: 24px 0;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .appendix {
+            margin-top: 48px;
+            padding: 32px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 2px 4px;
+        }
+
+        .appendix h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #37352f;
+        }
+
+        .appendix ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .appendix li {
+            margin-bottom: 16px;
+        }
+
+        .appendix strong {
+            color: #2eaadc;
+        }
+
+        .appendix ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        .group {
+            margin-bottom: 48px;
+            background: white;
+            border-radius: 3px;
+            box-shadow: rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 2px 4px;
+            overflow: hidden;
+        }
+
+        .group-header {
+            background: white;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .group-icon {
+            font-size: 18px;
+        }
+
+        .group-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #37352f;
+        }
+
+        .group-count {
+            font-size: 14px;
+            color: rgba(55, 53, 47, 0.65);
+            margin-left: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(242, 241, 238, 0.6);
+        }
+
+        th {
+            text-align: left;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(55, 53, 47, 0.65);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+        }
+
+        td {
+            padding: 10px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+            color: #37352f;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: background-color 0.1s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(242, 241, 238, 0.3);
+        }
+
+        .team-name {
+            font-weight: 500;
+            color: #37352f;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(46, 170, 220, 0.15);
+            color: #0b6e99;
+            border-radius: 3px;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .player-cell {
+            color: rgba(55, 53, 47, 0.85);
+            font-size: 13px;
+        }
+
+        .asterisk {
+            color: #eb5757;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="banner">
+            <h1>2025-26 UTR Doubles League (Gold)</h1>
+            <div class="subtitle">42 teams in total (7 flights)</div>
+        </div>
+
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th class="group-color-a">Flight A</th>
+                    <th class="group-color-b">Flight B</th>
+                    <th class="group-color-c">Flight C</th>
+                    <th class="group-color-d">Flight D</th>
+                    <th class="group-color-e">Flight E</th>
+                    <th class="group-color-f">Flight F</th>
+                    <th class="group-color-g">Flight G</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>KonaKai Sweetheart</td>
+                    <td>Four B</td>
+                    <td>Husters</td>
+                    <td>Sonic Boom</td>
+                    <td>唧唧歪歪（GGYY）</td>
+                    <td>Royal Flush</td>
+                    <td>Team MAHA</td>
+                </tr>
+                <tr>
+                    <td>Jason Shan</td>
+                    <td>Vanity Fair</td>
+                    <td>Matthew Jonathan</td>
+                    <td>Bay area wolves</td>
+                    <td>Quartet</td>
+                    <td>War Eagle</td>
+                    <td>Victor Vinay</td>
+                </tr>
+                <tr>
+                    <td>The Tie-Break Edge</td>
+                    <td>Boyu Albert</td>
+                    <td>The Wandering Cranes</td>
+                    <td>KKOK</td>
+                    <td>The X Factor</td>
+                    <td>Royal Tennis 🎾</td>
+                    <td>Roger Kevin</td>
+                </tr>
+                <tr>
+                    <td>Fantastic 4</td>
+                    <td>Omega</td>
+                    <td>Andrew Ethan</td>
+                    <td>Team BCC</td>
+                    <td>Lyndock</td>
+                    <td>Team 6 7</td>
+                    <td>Kiss My Ace</td>
+                </tr>
+                <tr>
+                    <td>Kevin Andy</td>
+                    <td>球打少了</td>
+                    <td>Leland Warriors</td>
+                    <td>Bromance</td>
+                    <td>Eric Blake</td>
+                    <td>Sharon Scott</td>
+                    <td>Bay Area Longhorns</td>
+                </tr>
+                <tr>
+                    <td>Ben Jimmy</td>
+                    <td>Just Do It</td>
+                    <td>Allen Yuqi</td>
+                    <td>Lin Cheng Min</td>
+                    <td>Bao</td>
+                    <td>Guanghua Huan</td>
+                    <td>Gold Nova</td>
+                </tr>
+
+            </tbody>
+        </table>
+
+        <div class="group">
+            <div class="group-header">
+                <span class="group-icon">🎾</span>
+                <span class="group-title">Flight A</span>
+                <span class="group-count">6 teams</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Max Combined Score (≤13.0)</th>
+                        <th>Highest UTR Player</th>
+                        <th>2nd Highest</th>
+                        <th>3rd Highest</th>
+                        <th>4th Highest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='team-name'>KonaKai Sweetheart</td>
+                        <td><span class='score-badge'>12.64</span></td>
+                        <td class='player-cell'>Christina Tian (6.56)</td>
+                        <td class='player-cell'>Vivian Chen (7.06)</td>
+                        <td class='player-cell'>Yinuo Tian (5.58)</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Jason Shan</td>
+                        <td><span class='score-badge'>12.62</span></td>
+                        <td class='player-cell'>Allen Shen (8.46)</td>
+                        <td class='player-cell'>Jason Kuo (7.38)</td>
+                        <td class='player-cell'>Shan Wang (4.16)</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>The Tie-Break Edge</td>
+                        <td><span class='score-badge'>12.21</span></td>
+                        <td class='player-cell'>Philip Jeng (6.38)</td>
+                        <td class='player-cell'>Jophil Nayve (5.83)</td>
+                        <td class='player-cell'>Jeff Roesner (5.45)</td>
+                        <td class='player-cell'>Shuo Liu (4.65)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Fantastic 4</td>
+                        <td><span class='score-badge'>12.14</span></td>
+                        <td class='player-cell'>Paul Chen (6.19)</td>
+                        <td class='player-cell'>Mark Alves (5.95)</td>
+                        <td class='player-cell'>Roger X (5.84)</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Kevin Andy</td>
+                        <td><span class='score-badge'>11.98</span></td>
+                        <td class='player-cell'>Andy Hung (6.25)</td>
+                        <td class='player-cell'>Kevin Fu (5.73)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Ben Jimmy</td>
+                        <td><span class='score-badge'>11.79</span></td>
+                        <td class='player-cell'>Jimmy Nguyen (6.55)</td>
+                        <td class='player-cell'>Benjamin Cao (5.24)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="group">
+            <div class="group-header">
+                <span class="group-icon">🎾</span>
+                <span class="group-title">Flight B</span>
+                <span class="group-count">6 teams</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Max Combined Score (≤13.0)</th>
+                        <th>Highest UTR Player</th>
+                        <th>2nd Highest</th>
+                        <th>3rd Highest</th>
+                        <th>4th Highest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='team-name'>Four B</td>
+                        <td><span class='score-badge'>12.94</span></td>
+                        <td class='player-cell'>Yang Gao (6.96)</td>
+                        <td class='player-cell'>Shaobo Xu (6.81)</td>
+                        <td class='player-cell'>Zesheng Cai (5.98)</td>
+                        <td class='player-cell'>Han Song (5.77)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Vanity Fair</td>
+                        <td><span class='score-badge'>12.58</span></td>
+                        <td class='player-cell'>Kevin Liang from Youtube (7.99)</td>
+                        <td class='player-cell'>Emily Zhang (6.68)</td>
+                        <td class='player-cell'>Jianwei Gong (5.36)</td>
+                        <td class='player-cell'>Dejia Tang (4.59)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Boyu Albert</td>
+                        <td><span class='score-badge'>12.39</span></td>
+                        <td class='player-cell'>Boyu Hu (6.85)</td>
+                        <td class='player-cell'>Albert Zhou (5.54)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Omega</td>
+                        <td><span class='score-badge'>12.13</span></td>
+                        <td class='player-cell'>Xinyi Yu (7.21)</td>
+                        <td class='player-cell'>Shuchun Zhao (6.10)</td>
+                        <td class='player-cell'>Bill Wei (6.03)</td>
+                        <td class='player-cell'>Raj Talluri (5.93)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>球打少了</td>
+                        <td><span class='score-badge'>11.96</span></td>
+                        <td class='player-cell'>Tengxiang Zhang (6.11)</td>
+                        <td class='player-cell'>Michael Yao (5.85)</td>
+                        <td class='player-cell'>Henry Lu (5.83)</td>
+                        <td class='player-cell'>Dmitri  Zhou (4.85)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Just Do It</td>
+                        <td><span class='score-badge'>10.36</span></td>
+                        <td class='player-cell'>Kan Yu (5.92)</td>
+                        <td class='player-cell'>Tinglin Liu (4.44)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="group">
+            <div class="group-header">
+                <span class="group-icon">🎾</span>
+                <span class="group-title">Flight C</span>
+                <span class="group-count">6 teams</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Max Combined Score (≤13.0)</th>
+                        <th>Highest UTR Player</th>
+                        <th>2nd Highest</th>
+                        <th>3rd Highest</th>
+                        <th>4th Highest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='team-name'>Husters</td>
+                        <td><span class='score-badge'>12.82</span></td>
+                        <td class='player-cell'>Hao Gao (6.72)</td>
+                        <td class='player-cell'>Duke Yin (6.10)</td>
+                        <td class='player-cell'>Xun (Ivan) Ouyang (5.95)</td>
+                        <td class='player-cell'>Travis Xie (5.94)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Matthew Jonathan</td>
+                        <td><span class='score-badge'>12.54</span></td>
+                        <td class='player-cell'>Jonathan Wong (6.74)</td>
+                        <td class='player-cell'>Matthew Liem (5.80)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>The Wandering Cranes</td>
+                        <td><span class='score-badge'>12.42</span></td>
+                        <td class='player-cell'>Bin Wan (6.25)</td>
+                        <td class='player-cell'>Steve Wang (6.17)</td>
+                        <td class='player-cell'>Wayne Cai (5.75)</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Andrew Ethan</td>
+                        <td><span class='score-badge'>12.16</span></td>
+                        <td class='player-cell'>Ethan Zhang (6.16)</td>
+                        <td class='player-cell'>Andrew Liu (6.00)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Leland Warriors</td>
+                        <td><span class='score-badge'>11.75</span></td>
+                        <td class='player-cell'>Patrick Lam (6.35)</td>
+                        <td class='player-cell'>Shi Yin (5.40)</td>
+                        <td class='player-cell'>Steve Cao (5.27)</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Allen Yuqi</td>
+                        <td><span class='score-badge'>11.01</span></td>
+                        <td class='player-cell'>Yuqi Huang (5.61)</td>
+                        <td class='player-cell'>Brian Deng (5.40)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="group">
+            <div class="group-header">
+                <span class="group-icon">🎾</span>
+                <span class="group-title">Flight D</span>
+                <span class="group-count">6 teams</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Max Combined Score (≤13.0)</th>
+                        <th>Highest UTR Player</th>
+                        <th>2nd Highest</th>
+                        <th>3rd Highest</th>
+                        <th>4th Highest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='team-name'>Sonic Boom</td>
+                        <td><span class='score-badge'>12.89</span></td>
+                        <td class='player-cell'>Daniel Lloyd Pias (6.92)</td>
+                        <td class='player-cell'>Harry Wu (6.83)</td>
+                        <td class='player-cell'>Nan Sun (6.26)</td>
+                        <td class='player-cell'>Chris Ling (5.97)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Bay area wolves</td>
+                        <td><span class='score-badge'>12.63</span></td>
+                        <td class='player-cell'>Xiaoyu Ma (6.91)</td>
+                        <td class='player-cell'>Hong Fan (5.72)</td>
+                        <td class='player-cell'>Ning Li (5.20)</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>KKOK</td>
+                        <td><span class='score-badge'>12.19</span></td>
+                        <td class='player-cell'>Gary Chen (6.18)</td>
+                        <td class='player-cell'>Xiao Liu (6.01)</td>
+                        <td class='player-cell'>Paul Xie (5.42)</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Team BCC</td>
+                        <td><span class='score-badge'>11.98</span></td>
+                        <td class='player-cell'>Joseph Chan (6.09)</td>
+                        <td class='player-cell'>Peng Peter Qu (5.89)</td>
+                        <td class='player-cell'>Qing Feng (5.80)</td>
+                        <td class='player-cell'>Ethan Sun (5.37)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Bromance</td>
+                        <td><span class='score-badge'>11.76</span></td>
+                        <td class='player-cell'>Lingyun Li (6.61)</td>
+                        <td class='player-cell'>Edison Huang (5.15)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Lin Cheng Min</td>
+                        <td><span class='score-badge'>11.39</span></td>
+                        <td class='player-cell'>Cheng Zheng (5.95)</td>
+                        <td class='player-cell'>Lin Xu (5.44)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="group">
+            <div class="group-header">
+                <span class="group-icon">🎾</span>
+                <span class="group-title">Flight E</span>
+                <span class="group-count">6 teams</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Max Combined Score (≤13.0)</th>
+                        <th>Highest UTR Player</th>
+                        <th>2nd Highest</th>
+                        <th>3rd Highest</th>
+                        <th>4th Highest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='team-name'>唧唧歪歪（GGYY）</td>
+                        <td><span class='score-badge'>13.00</span></td>
+                        <td class='player-cell'>Yong Guo (6.73)</td>
+                        <td class='player-cell'>Guangyu Xu (6.27)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Quartet</td>
+                        <td><span class='score-badge'>12.51</span></td>
+                        <td class='player-cell'>Andrew Lu (6.70)</td>
+                        <td class='player-cell'>Jierong(Jerry) Xue (6.60)</td>
+                        <td class='player-cell'>Tom Chou (5.81)</td>
+                        <td class='player-cell'>Wei-Cheng Kuo (5.31)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>The X Factor</td>
+                        <td><span class='score-badge'>12.14</span></td>
+                        <td class='player-cell'>Xin Heng (6.40)</td>
+                        <td class='player-cell'>Frank Hu (5.74)</td>
+                        <td class='player-cell'>Chen Yang (5.51)</td>
+                        <td class='player-cell'>Elizabeth  Xu (3.74)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Lyndock</td>
+                        <td><span class='score-badge'>12.10</span></td>
+                        <td class='player-cell'>Michael  Wu (6.61)</td>
+                        <td class='player-cell'>Gang Ren (5.49)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Eric Blake</td>
+                        <td><span class='score-badge'>11.88</span></td>
+                        <td class='player-cell'>Eric Xu (7.42)</td>
+                        <td class='player-cell'>Bhaskar Sarma (6.95)</td>
+                        <td class='player-cell'>Blake Yang (4.46)</td>
+                        <td class='player-cell'>Zuying Gao (4.30)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Bao</td>
+                        <td><span class='score-badge'>11.72</span></td>
+                        <td class='player-cell'>Duncan Hui (6.02)</td>
+                        <td class='player-cell'>Larry Hui (5.70)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="group">
+            <div class="group-header">
+                <span class="group-icon">🎾</span>
+                <span class="group-title">Flight F</span>
+                <span class="group-count">6 teams</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Max Combined Score (≤13.0)</th>
+                        <th>Highest UTR Player</th>
+                        <th>2nd Highest</th>
+                        <th>3rd Highest</th>
+                        <th>4th Highest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='team-name'>Royal Flush</td>
+                        <td><span class='score-badge'>12.97</span></td>
+                        <td class='player-cell'>Tajoe Lun (6.60)</td>
+                        <td class='player-cell'>Huy Le (6.37)</td>
+                        <td class='player-cell'>Suhardi Tjoa (5.81)</td>
+                        <td class='player-cell'>Austin Xu (5.80)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>War Eagle</td>
+                        <td><span class='score-badge'>12.42</span></td>
+                        <td class='player-cell'>Alex Yang (7.68)</td>
+                        <td class='player-cell'>Ming Tang (5.98)</td>
+                        <td class='player-cell'>Yisong Ye (5.70)</td>
+                        <td class='player-cell'>Bruce Jiang (4.74)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Royal Tennis 🎾</td>
+                        <td><span class='score-badge'>12.15</span></td>
+                        <td class='player-cell'>Shang Liu (6.92)</td>
+                        <td class='player-cell'>Bin Feng (6.21)</td>
+                        <td class='player-cell'>Lixin Yao (5.23)</td>
+                        <td class='player-cell'>Bowen She (4.94)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Team 6 7</td>
+                        <td><span class='score-badge'>12.11</span></td>
+                        <td class='player-cell'>Stephen Wu (6.11)</td>
+                        <td class='player-cell'>Jeff Chang (6.00)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Sharon Scott</td>
+                        <td><span class='score-badge'>11.81</span></td>
+                        <td class='player-cell'>Scott  Anderson (7.08)</td>
+                        <td class='player-cell'>Sharon Yang (4.73)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Guanghua Huan</td>
+                        <td><span class='score-badge'>11.55</span></td>
+                        <td class='player-cell'>Guanghua Fan (6.12)</td>
+                        <td class='player-cell'>Huan Ren (5.43)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="group">
+            <div class="group-header">
+                <span class="group-icon">🎾</span>
+                <span class="group-title">Flight G</span>
+                <span class="group-count">6 teams</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Max Combined Score (≤13.0)</th>
+                        <th>Highest UTR Player</th>
+                        <th>2nd Highest</th>
+                        <th>3rd Highest</th>
+                        <th>4th Highest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='team-name'>Team MAHA</td>
+                        <td><span class='score-badge'>12.60</span></td>
+                        <td class='player-cell'>Allen Shih (7.94)</td>
+                        <td class='player-cell'>Mitch Hu (7.12)</td>
+                        <td class='player-cell'>Hurjane Vongsachang (4.66)</td>
+                        <td class='player-cell'>Amy Dai (4.50)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Victor Vinay</td>
+                        <td><span class='score-badge'>12.34</span></td>
+                        <td class='player-cell'>Vinay Subramanian (7.05)</td>
+                        <td class='player-cell'>Wei Han (5.29)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Roger Kevin</td>
+                        <td><span class='score-badge'>12.18</span></td>
+                        <td class='player-cell'>Roger Lin (6.73)</td>
+                        <td class='player-cell'>Qianyang(Kevin) Yu (5.45)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Kiss My Ace</td>
+                        <td><span class='score-badge'>11.88</span></td>
+                        <td class='player-cell'>Yigong Ma (6.00)</td>
+                        <td class='player-cell'>Ke Lei (5.88)</td>
+                        <td class='player-cell'>wei zhou (5.85)</td>
+                        <td class='player-cell'>Zidong Zhou (5.41)</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Bay Area Longhorns</td>
+                        <td><span class='score-badge'>11.87</span></td>
+                        <td class='player-cell'>Hanson Kuang (6.13)</td>
+                        <td class='player-cell'>Dongning Ma (5.74)</td>
+                        <td class='player-cell'>—</td>
+                        <td class='player-cell'>—</td>
+                    </tr>
+                    <tr>
+                        <td class='team-name'>Gold Nova</td>
+                        <td><span class='score-badge'>11.57</span></td>
+                        <td class='player-cell'>Garland Dyer (5.79)</td>
+                        <td class='player-cell'>Robert Yu (5.78)</td>
+                        <td class='player-cell'>Ian Zhuang (5.49)</td>
+                        <td class='player-cell'>Alex Nie (5.11)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="appendix">
+            <h2>附录：分组算法说明</h2>
+            <ol>
+                <li>
+                    <strong>按评分排序</strong><br>
+                    根据每支队伍在目标区间（例如金组 11-13 段）内能达到的最高组合分数，按从高到低排序
+                </li>
+                <li>
+                    <strong>每 6 支队伍为一组</strong><br>
+                    将排序后的 42 支队伍按顺序每 6 支分成一批，共 7 批
+                </li>
+                <li>
+                    <strong>把每批队伍随机分配到 7 个组（A–G）</strong><br>
+                    对每一批队伍：
+                    <ul>
+                        <li>随机把每支队伍分到 A–G 这 7 个组之一</li>
+                        <li><strong>限制条件：</strong>同一批里的队伍，同一个组最多只能放 1 支</li>
+                        <li>如果某组已经放了这一批的队伍，就换另一个组</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>重复直到所有队伍分完</strong><br>
+                    对所有批次重复以上步骤，直到 42 支队伍全部分配到 A–G 各组中
+                </li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>
